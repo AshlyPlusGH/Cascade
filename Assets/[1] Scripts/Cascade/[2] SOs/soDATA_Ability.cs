@@ -8,7 +8,7 @@ namespace Cascade {
         public ENUM_AbilityType type;
         public int abilityStrength;
     }
-        [CreateAssetMenu(fileName = "[Ability] New",menuName = "++Ability")]
+        [CreateAssetMenu(fileName = "[Ability] New",menuName = "Cascade/++Ability")]
         public class soDATA_Ability : ScriptableObject
         {
             public Ability data;

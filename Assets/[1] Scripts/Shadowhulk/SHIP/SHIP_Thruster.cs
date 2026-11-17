@@ -9,35 +9,35 @@ namespace Shadowhulk
         [SerializeField] private bool debug;
             private void Log(string contents){ if (debug){ Debug.Log(contents + " at: " + name); }}
 
-        [Space(10)]
+        // [Space(10)]
 
-        //Classification Vars
-        [SerializeField] private float trailGenerationRate; //Seconds per Trail
-        [SerializeField] private float trailDecayRate; //Trail Lifetime
+        // //Classification Vars
+        // [SerializeField] private float trailGenerationRate; //Seconds per Trail
+        // [SerializeField] private float trailDecayRate; //Trail Lifetime
 
-        //Working Vars
-        private float generationTimer = 0;
+        // //Working Vars
+        // private float generationTimer = 0;
         
-        private List<GameObject> generatedTrail = new();
+        // private List<GameObject> generatedTrail = new();
 
-        void Awake(){ Setup(); }
-        public void Setup(){  }
+        // void Awake(){ Setup(); }
+        // public void Setup(){  }
 
-        public void Update()
-        {
-            TryGenerateTrail();
-        }
+        // public void Update()
+        // {
+        //     TryGenerateTrail();
+        // }
 
-        [Button]
-        void TryGenerateTrail()
-        {
-            generationTimer += Time.deltaTime;
+        // [Button]
+        // void TryGenerateTrail()
+        // {
+        //     generationTimer += Time.deltaTime;
 
-                if (generationTimer > trailGenerationRate) return;
-            //Generate Trail
-            //Add to List
+        //         if (generationTimer > trailGenerationRate) return;
+        //     //Generate Trail
+        //     //Add to List
 
-            generationTimer = 0;
-        }
+        //     generationTimer = 0;
+        // }
     }
 }

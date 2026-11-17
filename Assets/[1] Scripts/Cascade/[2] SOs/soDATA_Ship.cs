@@ -75,7 +75,7 @@ namespace Cascade {
             return runningTotal;
         }
     }
-        [CreateAssetMenu(fileName = "[Ship] New",menuName = "++Ship")]
+        [CreateAssetMenu(fileName = "[Ship] New",menuName = "Cascade/++Ship")]
         public class soDATA_Ship : ScriptableObject
         {
             public ShipData data;

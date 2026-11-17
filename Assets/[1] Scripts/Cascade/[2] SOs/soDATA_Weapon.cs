@@ -12,7 +12,7 @@ namespace Cascade {
         public int range;
         public Vector3Int[] area;
     }
-        [CreateAssetMenu(fileName = "[Weapon] New",menuName = "++Weapon")]
+        [CreateAssetMenu(fileName = "[Weapon] New",menuName = "Cascade/++Weapon")]
         public class soDATA_Weapon : ScriptableObject
         {
             public Weapon data;

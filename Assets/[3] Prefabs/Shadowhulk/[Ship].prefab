@@ -115,11 +115,46 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 295593987288953165}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
+  m_Father: {fileID: 568975770737214924}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &746762311414319316
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 568975770737214924}
+  m_Layer: 0
+  m_Name: '[PURRNET][Ship][Parent] Local'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &568975770737214924
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 746762311414319316}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4804470604298089232}
+  - {fileID: 433459343594417629}
+  - {fileID: 918247477172618532}
+  - {fileID: 3238107666229632411}
   m_Father: {fileID: 3724483841769850957}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &854921761031290058
@@ -167,8 +202,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   debug: 0
-  trailGenerationRate: 1
-  trailDecayRate: 60
 --- !u!1 &2190613061893913024
 GameObject:
   m_ObjectHideFlags: 0
@@ -179,6 +212,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3724483841769850957}
   - component: {fileID: 5887786271300173695}
+  - component: {fileID: 622585431036723996}
   - component: {fileID: 8631411889042633102}
   - component: {fileID: 2629303260056367067}
   - component: {fileID: 4061406794497523980}
@@ -202,12 +236,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 2338610900608935953}
   - {fileID: 2345864955276133955}
-  - {fileID: 4804470604298089232}
-  - {fileID: 433459343594417629}
-  - {fileID: 918247477172618532}
-  - {fileID: 3238107666229632411}
   - {fileID: 1361220022916461045}
+  - {fileID: 568975770737214924}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5887786271300173695
@@ -231,7 +263,40 @@ MonoBehaviour:
   _parent: {fileID: 0}
   _invertedPathToNearestParent: 
   _directChildren: []
---- !u!114 &8631411889042633102
+  onSpawnedUnityEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8631411889042633102}
+        m_TargetAssemblyTypeName: Shadowhulk.Ship, Shadowhulk
+        m_MethodName: set_enabled
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  onDespawnedUnityEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8631411889042633102}
+        m_TargetAssemblyTypeName: Shadowhulk.Ship, Shadowhulk
+        m_MethodName: Despawned
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  localOnlyChildren:
+  - {fileID: 746762311414319316}
+  localOnlyComponents: []
+--- !u!114 &622585431036723996
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -240,16 +305,51 @@ MonoBehaviour:
   m_GameObject: {fileID: 2190613061893913024}
   m_Enabled: 1
   m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 817fe5016bd0a2a49a95b6eb338bb132, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PurrNet.Runtime::PurrNet.NetworkTransform
+  _networkRules: {fileID: 0}
+  _visitiblityRules: {fileID: 0}
+  _isSetup: 0
+  _prefabId: -2147483648
+  _componentIndex: -2147483648
+  _shouldBePooled: 0
+  _parent: {fileID: 0}
+  _invertedPathToNearestParent: 
+  _directChildren: []
+  _syncPosition: 2
+  _syncRotation: 2
+  _syncScale: 1
+  _syncParent: 1
+  _interpolateSettings: 7
+  _minBufferSize: 1
+  _maxBufferSize: 2
+  _characterControllerPatch: 0
+  _ownerAuth: 1
+  _interpolationTiming: 0
+  _adaptiveSynchronization: 2
+--- !u!114 &8631411889042633102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2190613061893913024}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3ef5d87cca6714e4c87d64df461d09f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Shadowhulk::Shadowhulk.Ship
-  debug: 0
+  debug: 1
+  DEBUG_spawnAsHost: 1
   DEBUG_spawnAsEnemy: 0
+  DEBUG_PlayerIDToSet: 0
   ownedObject: {fileID: 5887786271300173695}
   sensors:
   - {fileID: 1343141642590133614}
   - {fileID: 3884213779061269434}
-  weapons: []
+  weapons:
+  - {fileID: 4188244313360629590}
   currentNode: -1
   hullPoints: 1
   armorPoints: 0
@@ -465,6 +565,7 @@ MonoBehaviour:
   arcs:
   - {fileID: 3041648453091749209}
   targets: []
+  damage: 1
   cooldown: 1
   cooldownTimer: 0
 --- !u!1 &4036104332187944425
@@ -491,13 +592,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4036104332187944425}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4547031181233765771}
-  m_Father: {fileID: 3724483841769850957}
+  m_Father: {fileID: 568975770737214924}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4126328242534041276
 GameObject:
@@ -511,7 +612,7 @@ GameObject:
   - component: {fileID: 3728827050198636063}
   - component: {fileID: 1806209745580749567}
   m_Layer: 0
-  m_Name: '[Ship] Selecter Collider'
+  m_Name: '[Ship] Selection Collider'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -605,13 +706,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7765029283239426431}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8951177692787644656}
-  m_Father: {fileID: 3724483841769850957}
+  m_Father: {fileID: 568975770737214924}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8028632042898360958
 GameObject:
@@ -622,6 +723,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4804470604298089232}
+  - component: {fileID: 7468898162775646818}
   m_Layer: 0
   m_Name: '[Ship] Sensors'
   m_TagString: Untagged
@@ -637,15 +739,101 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8028632042898360958}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6953999674915789164}
   - {fileID: 4137671637465031487}
-  m_Father: {fileID: 3724483841769850957}
+  m_Father: {fileID: 568975770737214924}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7468898162775646818
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8028632042898360958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a82f99c40d3b3d4cad83c39ff9f174a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AshesUnityInteractionPackage::RotationCanceller
+--- !u!1001 &3703587197735523921
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3724483841769850957}
+    m_Modifications:
+    - target: {fileID: 1374058402087648832, guid: ba7456cd9019bc245ab5ca72d6ef43f2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1374058402087648832, guid: ba7456cd9019bc245ab5ca72d6ef43f2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1374058402087648832, guid: ba7456cd9019bc245ab5ca72d6ef43f2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1374058402087648832, guid: ba7456cd9019bc245ab5ca72d6ef43f2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1374058402087648832, guid: ba7456cd9019bc245ab5ca72d6ef43f2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1374058402087648832, guid: ba7456cd9019bc245ab5ca72d6ef43f2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1374058402087648832, guid: ba7456cd9019bc245ab5ca72d6ef43f2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1374058402087648832, guid: ba7456cd9019bc245ab5ca72d6ef43f2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1374058402087648832, guid: ba7456cd9019bc245ab5ca72d6ef43f2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1374058402087648832, guid: ba7456cd9019bc245ab5ca72d6ef43f2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3021504741104227074, guid: ba7456cd9019bc245ab5ca72d6ef43f2, type: 3}
+      propertyPath: m_Intensity
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3021504741104227074, guid: ba7456cd9019bc245ab5ca72d6ef43f2, type: 3}
+      propertyPath: m_FalloffIntensity
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3021504741104227074, guid: ba7456cd9019bc245ab5ca72d6ef43f2, type: 3}
+      propertyPath: m_PointLightOuterRadius
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7204898106839992952, guid: ba7456cd9019bc245ab5ca72d6ef43f2, type: 3}
+      propertyPath: m_Name
+      value: '[DEBUG][Sensor] Aura'
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ba7456cd9019bc245ab5ca72d6ef43f2, type: 3}
+--- !u!4 &2338610900608935953 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1374058402087648832, guid: ba7456cd9019bc245ab5ca72d6ef43f2, type: 3}
+  m_PrefabInstance: {fileID: 3703587197735523921}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4450407123568019900
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -698,7 +886,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: '[Sensor] Range'
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4781724933768998567, guid: 73a214307c3670143985a27c4bb7c0b2, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

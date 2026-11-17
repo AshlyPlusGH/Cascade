@@ -29,15 +29,27 @@ namespace Shadowhulk
                 Log("Entity Entering Firing Arc: " + enteringEntity);
                 if (enteringEntity == null) return;
                 Log("Entity Entering Firing Arc is Valid!");
-            if (!entitiesInArea.Contains(enteringEntity)) entitiesInArea.Add(enteringEntity);
+            TrackEntity(enteringEntity);
+        }
+        void TrackEntity(Entity entity)
+        {
+                if (entitiesInArea.Contains(entity)) return;
+            entitiesInArea.Add(entity);
+            entity.onDestroyed += () => EntityDestroyed(entity);
             onArcContentsChanged?.Invoke();
         }
+        public void EntityDestroyed(Entity entity){ UntrackEntity(entity); }
         public void OnTriggerExit2D(Collider2D leavingObject)
         {
                 Log("Object Leaving Firing Arc: " + leavingObject);
             Entity leavingEntity = leavingObject?.GetComponent<Entity>();
                 if (leavingEntity == null) return;
-            entitiesInArea.Remove(leavingEntity);
+            UntrackEntity(leavingEntity);
+        }
+        void UntrackEntity(Entity entity)
+        {
+            entity.onDestroyed -= () => EntityDestroyed(entity);
+            if (entitiesInArea.Contains(entity)) entitiesInArea.Remove(entity);
             onArcContentsChanged?.Invoke();
         }
 

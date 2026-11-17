@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using NaughtyAttributes;
 using PurrNet;
@@ -16,23 +15,29 @@ namespace Shadowhulk
 
         [Space(10)]
 
-        [SerializeField] private Entity controllingEntity;
-            public PlayerID? owner => controllingEntity.owner;
+        #region Component Vars
 
-        [SerializeField] private WEAPON_FiringArc[] arcs;
-            void RegisterArcs(){ foreach(var arc in arcs){ arc.RegisterListener(UpdateTargets); }} //Auto Call UpdateTargets
-            void UnregisterArcs(){ foreach(var arc in arcs){ arc.UnregisterListener(UpdateTargets); }}
+            [SerializeField, ReadOnly] private Entity controllingEntity;
+                public PlayerID? owner => controllingEntity.owner;
 
-        [ReadOnly] public List<Entity> targets = new();
-            public Entity STAT_closestTarget => FindClosestTarget();
-            void UpdateTargets() //Auto Called by Arcs
-            {
-                foreach (WEAPON_FiringArc arc in arcs) targets.AddRange(arc.STAT_entitiesInArea);
-                //Filter for Enemies
-                //foreach (Entity target in targets) if (target.owner == owner) targets.Remove(target);
-                //Filter for Self DEMO
-                foreach (Entity target in targets){ if (target == controllingEntity){ targets.Remove(target); }}
-            }
+            [SerializeField] private WEAPON_FiringArc[] arcs;
+                void RegisterArcs(){ foreach(var arc in arcs){ arc.RegisterListener(UpdateTargets); }} //Auto Call UpdateTargets
+                void UnregisterArcs(){ foreach(var arc in arcs){ arc.UnregisterListener(UpdateTargets); }}
+                void OnDestroy(){ UnregisterArcs(); }
+
+            [ReadOnly] public List<Entity> targets = new();
+                public Entity STAT_closestTarget => FindClosestTarget();
+                void UpdateTargets() //Auto Called by Arcs
+                {
+                        targets.Clear();
+                    foreach (WEAPON_FiringArc arc in arcs) targets.AddRange(arc.STAT_entitiesInArea);
+                    //Filter for Enemies
+                    //foreach (Entity target in targets) if (target.owner == owner) targets.Remove(target);
+                    //Filter for Self DEMO
+                    foreach (Entity target in targets){ if (target == controllingEntity){ targets.Remove(target); }}
+                }
+
+        #endregion
 
         [SerializeField] private int damage = 1;
         [SerializeField] private float cooldown = 1;
@@ -41,39 +46,35 @@ namespace Shadowhulk
             void HandleCooldown(){ cooldownTimer += Time.deltaTime; }
             public bool STAT_readyToFire => cooldownTimer > cooldown;
 
-        void Awake(){ Setup(null); }
+        void Reset(){ FindReferences(); }
+        public void FindReferences()
+        {
+            if ((arcs == null) || (arcs?.Length == 0)){ arcs = GetComponentsInChildren<WEAPON_FiringArc>(); }
+        }
         public void Setup(Entity newControllingEntity)
         {
-            if (controllingEntity == null){ controllingEntity = newControllingEntity; }
-            if ((arcs == null) || (arcs?.Length == 0)){ arcs = GetComponentsInChildren<WEAPON_FiringArc>(); }
+            FindReferences();
+
+            controllingEntity = newControllingEntity;
 
             RegisterArcs();
         }
 
-        public void Reset()
-        {
-            if (controllingEntity == null){ controllingEntity = GetComponentInParent<Entity>(); }
-            if ((arcs == null) || (arcs?.Length == 0)){ arcs = GetComponentsInChildren<WEAPON_FiringArc>(); }
-        }
-
-        void OnDestroy(){ HandleDestroy(); }
-        void HandleDestroy(){ UnregisterArcs(); }
-
         public void Update()
         {
+                if (!controllingEntity.enabled) return; //Do not Auto-Function if Entity Disabled
             HandleCooldown();
             TryFire();
         }
 
         void Fire(Entity target){ target?.Damage(damage); }
-
-        void TryFire()
-        {
-                if (STAT_closestTarget == null) return;
-                if (!STAT_readyToFire) return;
-            Fire(STAT_closestTarget);
-            StartCooldown();
-        }
+            void TryFire()
+            {
+                    if (!STAT_readyToFire) return;
+                    if (!STAT_closestTarget) return;
+                StartCooldown();
+                Fire(STAT_closestTarget);
+            }
 
         private Entity FindClosestTarget()
         {
@@ -88,13 +89,6 @@ namespace Shadowhulk
             }
 
                 DEBUG_closestTarget = toReturn;
-            return toReturn;
-        }
-
-        private bool GetReadyToFireCondition()
-        {
-            bool toReturn = cooldownTimer > cooldown;
-                DEBUG_readyToFire = toReturn;
             return toReturn;
         }
     }

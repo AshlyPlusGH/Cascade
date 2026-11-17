@@ -41,20 +41,23 @@ TagManager:
   - name: Background
     uniqueID: 3616212527
     locked: 0
-  - name: Undermap
+  - name: CASCADE_Undermap
     uniqueID: 4116950245
     locked: 0
-  - name: Overmap
+  - name: CASCADE_Overmap
     uniqueID: 1340215503
     locked: 0
-  - name: Tile Highlights
+  - name: CASCADE_Tile Highlights
     uniqueID: 1129318769
     locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: Ships
+  - name: CASCADE_Ships
     uniqueID: 2348639147
+    locked: 0
+  - name: SHADOWHULK_Biomes
+    uniqueID: 1352754291
     locked: 0
   - name: Cursor
     uniqueID: 1713383055
