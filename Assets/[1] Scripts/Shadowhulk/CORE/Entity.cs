@@ -33,6 +33,9 @@ namespace Shadowhulk{
                 public PlayerID? owner => ownedObject.owner;
                 private bool isLocallyControlled => ownedObject.isLocallyControlled;
 
+            [SerializeField] protected SpriteRenderer spriteRenderer;
+                public Sprite sprite => spriteRenderer.sprite;
+    
             [SerializeField] protected Sensor[] sensors;
             public Sensor[] STAT_sensors => sensors;
 
@@ -171,7 +174,7 @@ namespace Shadowhulk{
                 Move();
 
                 //Check if Reached
-                if (Vector2.Distance(targetPosition,transform.position) < .5f) hasReachedTargetPosition = true;
+                if (QueryHasReachedTargetPosition()) hasReachedTargetPosition = true;
             }
 
             public void Despawned(){ OnDestroy(); } //Trigger Cleanup
@@ -185,9 +188,13 @@ namespace Shadowhulk{
 
             public bool QueryCanSeeEntity(Entity target){ return true; }
 
+            protected virtual bool QueryHasReachedTargetPosition(){ if (Vector2.Distance(targetPosition,transform.position) < .5f){ return true; } else return false; }
+
         #endregion
 
         #region Getters and Setters
+
+            public Vector2 GetTargetPosition(){ return targetPosition; }
 
             //STATICS
             public static Entity[] GetAllUnderMouse()

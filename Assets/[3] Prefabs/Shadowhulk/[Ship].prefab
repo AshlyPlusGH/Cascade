@@ -202,6 +202,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   debug: 0
+  power: 1
+  warmth: 0
+  heatingRate: 0.1
+  coolingRate: 0.05
 --- !u!1 &2190613061893913024
 GameObject:
   m_ObjectHideFlags: 0
@@ -263,6 +267,7 @@ MonoBehaviour:
   _parent: {fileID: 0}
   _invertedPathToNearestParent: 
   _directChildren: []
+  debug: 0
   onSpawnedUnityEvent:
     m_PersistentCalls:
       m_Calls:
@@ -345,6 +350,7 @@ MonoBehaviour:
   DEBUG_spawnAsEnemy: 0
   DEBUG_PlayerIDToSet: 0
   ownedObject: {fileID: 5887786271300173695}
+  spriteRenderer: {fileID: 6112643775786999279}
   sensors:
   - {fileID: 1343141642590133614}
   - {fileID: 3884213779061269434}
@@ -356,6 +362,9 @@ MonoBehaviour:
   shieldPoints: 0
   targetPosition: {x: 0, y: 0}
   movementQueue: []
+  DEBUG_speed: 0
+  thrusters:
+  - {fileID: 5577906658384114374}
 --- !u!58 &2629303260056367067
 CircleCollider2D:
   m_ObjectHideFlags: 0

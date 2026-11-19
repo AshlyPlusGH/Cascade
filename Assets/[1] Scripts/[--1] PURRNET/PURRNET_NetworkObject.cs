@@ -18,6 +18,7 @@ public class PURRNET_NetworkObject : NetworkBehaviour
     #region Variables
 
         //Events
+        public static event Action onNetworkEstablished;
         public event Action onDespawned;
 
         [Space(10)]

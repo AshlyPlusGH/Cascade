@@ -14,7 +14,12 @@ namespace Ash {
         [SerializeField] private CinemachineCamera targetCinemachine;
 
         [SerializeField] private int zoomMax = 10;
+        public int STAT_zoomMax => zoomMax;
         [SerializeField] private int zoomMin = 1;
+        public int STAT_zoomMin => zoomMin;
+        int zoomAtStart;
+        public int STAT_zoomAtStart => zoomAtStart;
+        public int STAT_zoom => GetZoom();
 
         [Space(10)]
 
@@ -35,11 +40,13 @@ namespace Ash {
             if (target != null){
                 if (target.orthographicSize < zoomMin){ target.orthographicSize = zoomMin; }
                 if (target.orthographicSize > zoomMax){ target.orthographicSize = zoomMax; }
+                zoomAtStart = (int)target.orthographicSize;
             }
             else if (targetCinemachine != null){
                 cameraType = ENUM_CAMERA_Type.Cinemachine;
                 if (targetCinemachine.Lens.OrthographicSize < zoomMin){ targetCinemachine.Lens.OrthographicSize = zoomMin; }
                 if (targetCinemachine.Lens.OrthographicSize > zoomMax){ targetCinemachine.Lens.OrthographicSize = zoomMax; }
+                zoomAtStart = (int)targetCinemachine.Lens.OrthographicSize;
             }
         }
 
@@ -84,7 +91,7 @@ namespace Ash {
                 if (scroll < 0f)
                 {
                     // Scroll up
-                    if (targetCinemachine.Lens.OrthographicSize + zoomSpeed >= zoomMax){ targetCinemachine.Lens.OrthographicSize = zoomMax; }
+                    if (targetCinemachine.Lens.OrthographicSize + zoomSpeed >= zoomMax){ targetCinemachine.Lens.OrthographicSize = zoomMax; return; }
                     targetCinemachine.Lens.OrthographicSize += zoomSpeed;
                 }
                 else if (scroll > 0f)
@@ -96,6 +103,16 @@ namespace Ash {
                     }
                 }
             }
+
+        public int GetZoom()
+        {
+            int toReturn;
+
+            if (cameraType == ENUM_CAMERA_Type.Standard){ toReturn = (int)target.orthographicSize; }
+            else { toReturn = (int)targetCinemachine.Lens.OrthographicSize; }
+
+            return toReturn;
+        }
     }
 
     enum ENUM_CAMERA_Type

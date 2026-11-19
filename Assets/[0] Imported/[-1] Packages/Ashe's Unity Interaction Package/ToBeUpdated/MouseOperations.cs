@@ -47,6 +47,16 @@ public class MouseOperations
         return Camera.main.ScreenToWorldPoint(Input.mousePosition);
     }
 
+    public static float GetAngleToMouse(Vector2 sourcePosition)
+    {
+        float toReturn;
+
+        Vector2 direction = (Vector2)mousePositionWorld - sourcePosition;
+        toReturn = (Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg) - 90;
+
+        return toReturn;
+    }
+
     public static bool IsMousePositionValid(){ return IsValid(Input.mousePosition); }
 
     private static bool IsValid(Vector3 v){ return !(float.IsNaN(v.x) || float.IsNaN(v.y) || float.IsNaN(v.z) || float.IsInfinity(v.x) || float.IsInfinity(v.y) || float.IsInfinity(v.z)); }

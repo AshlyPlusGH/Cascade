@@ -1,4 +1,6 @@
+using System;
 using System.Collections;
+using System.Collections.Generic;
 using NaughtyAttributes;
 using PurrNet;
 using UnityEngine;
@@ -14,6 +16,8 @@ namespace Shadowhulk{
 
         [SerializeField] private PURRNET_NetworkObject ownedObject;
             private PlayerID? owner => ownedObject.owner;
+
+        public static Player localPlayer => GetLocalPlayer();
         
         [SerializeField] private int currentNode = -1;
         public int STAT_currentNode => currentNode;
@@ -29,6 +33,9 @@ namespace Shadowhulk{
         public GenericDictionary<ENUM_EquipmentType,int> STAT_equipmentInventory => equipmentInventory;
 
         [SerializeField, ReadOnly] private bool isBusy;
+
+        public event Action onSelection;
+        public event Action onDeselection;
 
         void Reset(){ FindReferences(); }
             public void FindReferences()
@@ -49,8 +56,8 @@ namespace Shadowhulk{
             {
                     if (!equipmentInventory.ContainsKey(type)) return; //No Equipment Found of that type!
             }
-            void Select(Entity newSelected){ selected = newSelected; }
-            void Deselect(){ selected = null; }
+            void Select(Entity newSelected){ selected = newSelected; onSelection?.Invoke(); }
+            void Deselect(){ selected = null; onDeselection?.Invoke(); }
 
             //Ships
             void MoveShip(Vector3 targetPosition){}
@@ -82,8 +89,12 @@ namespace Shadowhulk{
                 //Get Inputs
                 bool lMouseButtonDown = Input.GetMouseButtonDown(0);
                 bool rMouseButtonDown = Input.GetMouseButtonDown(1);
-                bool rotateSensorKeyDown = Input.GetKey(KeyCode.R);
+                bool rotateSensorKeyDown = Input.GetKeyDown(KeyCode.R);
                 bool queueActionKeyHeld = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+                bool panUpKeyHeld = Input.GetKey(KeyCode.UpArrow);
+                bool panDownKeyHeld = Input.GetKey(KeyCode.DownArrow);
+                bool panLeftKeyHeld = Input.GetKey(KeyCode.LeftArrow);
+                bool panRightKeyHeld = Input.GetKey(KeyCode.RightArrow);
                 Entity[] friendlyEntitiesUnderMouse = Entity.GetAllFriendlyUnderMouse(owner);
 
                 //Update Operations
@@ -97,12 +108,18 @@ namespace Shadowhulk{
                 //  Move
                 if (rMouseButtonDown)
                 {
-                    Vector2 targetPosition = MouseOperations.mousePositionWorld;
+                    Vector2 targetPosition = MOUSE_ClampedToNodeBorders.position;
                     if (queueActionKeyHeld) selected?.QueueMove(targetPosition);
                     else { selected?.ClearMovementQueue(); selected?.ImmediateMove(targetPosition); }
                 }
                 //  Rotate Sensors
                 if (rotateSensorKeyDown){ if (selected != null) StartCoroutine(COROUTINE_SetSensorRotation()); }
+                //Pan Camera
+                //  Up
+                if (panUpKeyHeld){ CAMERA.PanUp(); }
+                if (panDownKeyHeld){ CAMERA.PanDown(); }
+                if (panLeftKeyHeld){ CAMERA.PanLeft(); }
+                if (panRightKeyHeld){ CAMERA.PanRight(); }
             }
                 IEnumerator COROUTINE_SetSensorRotation()
                 {
@@ -114,9 +131,7 @@ namespace Shadowhulk{
 
                         Log("Rotating Sensor");
                     //Rotate Sensor
-                    Vector2 direction = (Vector2)MouseOperations.mousePositionWorld - (Vector2)selected.transform.position;
-                    float targetAngle = (Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg) - 90;
-                    selected.RotateSensors(Quaternion.Euler(0,0,targetAngle));
+                    selected.RotateSensors(Quaternion.Euler(0,0,MouseOperations.GetAngleToMouse(selected.transform.position)));
 
                     isBusy = false;
                         yield break;
@@ -130,6 +145,15 @@ namespace Shadowhulk{
         #endregion
 
         #region Getters and Setters
+
+            public static Player GetLocalPlayer()
+            {
+                Player[] players = FindObjectsByType<Player>();
+                    if (players.Length == 1) return players[0]; //Only one player must be local
+                foreach (Player player in players) if (player.owner == player.ownedObject.localPlayer) return player;
+
+                return null;
+            }
 
         #endregion
     }
