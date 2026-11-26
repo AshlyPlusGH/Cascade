@@ -1,6 +1,5 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
+using System.Linq.Expressions;
 using NaughtyAttributes;
 using PurrNet;
 using UnityEngine;
@@ -11,31 +10,47 @@ namespace Shadowhulk{
     {
         [SerializeField] private bool debug;
             private void Log(string contents){ if (debug){ Debug.Log(contents + " at: " + name); }}
+            public void DEBUG_CompleteAllObjectives(){ foreach(var objective in objectives){ CompleteObjective(objective); } CompleteObjective(); }
+            public void DEBUG_PlaceBouy(){ PLAYER_Input.instance.UseEquipment(ENUM_EquipmentType.SensorBouy); }
 
         [Space(10)]
 
+        //Components
         [SerializeField] private PURRNET_NetworkObject ownedObject;
-            private PlayerID? owner => ownedObject.owner;
+            protected void UpdateNetwork(Expression<Action> expr){ ownedObject.UpdateNetwork(expr,GetType().ToString()); }
+            public PlayerID? owner => ownedObject.owner;
 
-        public static Player localPlayer => GetLocalPlayer();
+        [Space(10)]
         
-        [SerializeField] private int currentNode = -1;
-        public int STAT_currentNode => currentNode;
+        //Data
+        [SerializeField, ReadOnly] private int currentNode = -1;
+            public int STAT_currentNode => currentNode;
+
+        [SerializeField, ReadOnly] private Entity selected;
+            public Entity STAT_selected => selected;
+            public Ship STAT_selectedShip => selected as Ship;
 
         [SerializeField] private Objective[] objectives;
-        public Objective[] STAT_objectives => objectives;
-
-        [SerializeField] private Entity selected;
-        public Entity STAT_selected => selected;
-        public Ship STAT_selectedShip => selected as Ship;
+            public Objective[] STAT_objectives => objectives;
 
         [SerializeField] private GenericDictionary<ENUM_EquipmentType,int> equipmentInventory = new();
-        public GenericDictionary<ENUM_EquipmentType,int> STAT_equipmentInventory => equipmentInventory;
+            public GenericDictionary<ENUM_EquipmentType,int> STAT_equipmentInventory => equipmentInventory;
 
-        [SerializeField, ReadOnly] private bool isBusy;
+        [SerializeField] private Sprite mapPingSprite;
+            private UI_PingTracker mapPingTracker;
+            private GameObject mapPing;
+
+        [Space(5)]
+
+        [SerializeField, ReadOnly] private bool isWinner;
+            public bool STAT_isWinner => isWinner;
+        [SerializeField, ReadOnly] private bool isLoser;
+            public bool STAT_isLoser => isLoser;
 
         public event Action onSelection;
         public event Action onDeselection;
+
+        public static Player localPlayer => GetLocalPlayer();
 
         void Reset(){ FindReferences(); }
             public void FindReferences()
@@ -43,35 +58,60 @@ namespace Shadowhulk{
                 if (ownedObject == null) ownedObject = GetComponent<PURRNET_NetworkObject>();
             }
 
-        void Update()
+        void Awake(){ Setup(); }
+        public void Setup()
         {
-            CheckInputs();
+            FindReferences();
         }
 
         #region Functions
             
             //Generic
-            void Ping(Vector3 location){} //Clear last ping create new ping call ships to update reference rotation if following ping
-            void UseEquipment(ENUM_EquipmentType type) //Starts Use Equipment Pop Up to allow for selection of target/location if applicable else use straight away
+            public void Ping(Vector3 location) //Clear last ping create new ping call ships to update reference rotation if following ping
             {
-                    if (!equipmentInventory.ContainsKey(type)) return; //No Equipment Found of that type!
-            }
-            void Select(Entity newSelected){ selected = newSelected; onSelection?.Invoke(); }
-            void Deselect(){ selected = null; onDeselection?.Invoke(); }
+                //Cleanup Old Map Ping
+                Destroy(mapPingTracker);
+                Destroy(mapPing);
+                //Place Ping
+                Transform toTrack = new GameObject("[Map Ping]").transform;
+                UI_PingTracker.New(toTrack,Color.blue,mapPingSprite);
+            } 
+            public void UseEquipment(ENUM_EquipmentType type){ if (QueryHasEquipment(type)) equipmentInventory[type]--; }
+            public void Select(Entity newSelected){ selected = newSelected; onSelection?.Invoke(); }
+            public void Deselect(){ selected = null; onDeselection?.Invoke(); }
 
-            //Ships
-            void MoveShip(Vector3 targetPosition){}
-            void MoveShipAddToQueue(Vector3 targetPosition){}
-            void SetShipRelativeRotation(Quaternion relativeRotation){}
-            void SetShipRotationReference(){} //Map North //Ping //Ship Front
+            //Orders
+            public void OrderSelectedToMove(Vector3 targetPosition){ selected?.ClearMovementQueue(); selected?.ImmediateMove(targetPosition); }
+            public void OrderSelectedToAddMoveToQueue(Vector3 targetPosition){ selected?.QueueMove(targetPosition); }
+            public void OrderSelectedToRotateSensors(float targetRotationEuler){ selected?.RotateSensors(Quaternion.Euler(0,0,targetRotationEuler)); }
+            void SetSelectedRelativeRotation(Quaternion relativeRotation){}
+            void SetSelectedRotationReference(){} //Map North //Ping //Ship Front
 
             //Game Flow
-            void CompleteObjective(Objective objective)
+            void CompleteObjective(Objective objective = null)
             {
-                objective.Complete();
+                objective?.Complete();
 
                 //Win Check
-                //if (Objective.QueryAllObjectivesComplete(objectives)) Win();
+                if (Objective.QueryAllObjectivesComplete(objectives)) Win();
+            }
+            /*NETWORKED*/ public void Win(bool isSource = true)
+            {
+                    Log("Has Won!");
+                /*1-NETWORK UPDATE STORE*/ Expression<Action> expr = () => Win(false);
+
+                isWinner = true; GameManager.TryEndGame();
+
+                /*2-NETWORK UPDATE FIRE*/ if (isSource) UpdateNetwork(expr);
+            }
+            /*NETWORKED*/ public void Lose(bool isSource = true)
+            {
+                    Log("Has Lost!");
+                /*1-NETWORK UPDATE STORE*/ Expression<Action> expr = () => Lose(false);
+
+                isLoser = true; GameManager.TryEndGame();
+
+                /*2-NETWORK UPDATE FIRE*/ if (isSource) UpdateNetwork(expr);
             }
 
         #endregion
@@ -83,64 +123,11 @@ namespace Shadowhulk{
                 foreach (Objective objective in objectives){ if (objective.name == objectiveName) CompleteObjective(objective); }
             }
 
-            void CheckInputs()
-            {
-                    if (isBusy) return;
-                //Get Inputs
-                bool lMouseButtonDown = Input.GetMouseButtonDown(0);
-                bool rMouseButtonDown = Input.GetMouseButtonDown(1);
-                bool rotateSensorKeyDown = Input.GetKeyDown(KeyCode.R);
-                bool queueActionKeyHeld = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
-                bool panUpKeyHeld = Input.GetKey(KeyCode.UpArrow);
-                bool panDownKeyHeld = Input.GetKey(KeyCode.DownArrow);
-                bool panLeftKeyHeld = Input.GetKey(KeyCode.LeftArrow);
-                bool panRightKeyHeld = Input.GetKey(KeyCode.RightArrow);
-                Entity[] friendlyEntitiesUnderMouse = Entity.GetAllFriendlyUnderMouse(owner);
-
-                //Update Operations
-                //Select
-                if (lMouseButtonDown)
-                {
-                    if ((friendlyEntitiesUnderMouse == null) || (friendlyEntitiesUnderMouse?.Length == 0)) Deselect();
-                    else Select(friendlyEntitiesUnderMouse[0]);
-                }
-                //Give Orders
-                //  Move
-                if (rMouseButtonDown)
-                {
-                    Vector2 targetPosition = MOUSE_ClampedToNodeBorders.position;
-                    if (queueActionKeyHeld) selected?.QueueMove(targetPosition);
-                    else { selected?.ClearMovementQueue(); selected?.ImmediateMove(targetPosition); }
-                }
-                //  Rotate Sensors
-                if (rotateSensorKeyDown){ if (selected != null) StartCoroutine(COROUTINE_SetSensorRotation()); }
-                //Pan Camera
-                //  Up
-                if (panUpKeyHeld){ CAMERA.PanUp(); }
-                if (panDownKeyHeld){ CAMERA.PanDown(); }
-                if (panLeftKeyHeld){ CAMERA.PanLeft(); }
-                if (panRightKeyHeld){ CAMERA.PanRight(); }
-            }
-                IEnumerator COROUTINE_SetSensorRotation()
-                {
-                    isBusy = true;
-
-                        Log("Waiting For Mouse Press for Setting Sensor Rotation");
-                    //Wait until Mouse Pressed
-                    while (!Input.GetMouseButtonDown(0)) yield return null;
-
-                        Log("Rotating Sensor");
-                    //Rotate Sensor
-                    selected.RotateSensors(Quaternion.Euler(0,0,MouseOperations.GetAngleToMouse(selected.transform.position)));
-
-                    isBusy = false;
-                        yield break;
-                }
-
         #endregion
 
         #region Queries
 
+            public bool QueryHasEquipment(ENUM_EquipmentType type){ return equipmentInventory.ContainsKey(type) && (equipmentInventory[type] > 0); }
 
         #endregion
 

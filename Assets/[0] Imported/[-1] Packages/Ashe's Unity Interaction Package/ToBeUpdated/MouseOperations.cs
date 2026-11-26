@@ -1,12 +1,44 @@
 using System.Collections.Generic;
+using System.ComponentModel;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class MouseOperations
 {
+    static bool debug = false;
+
     public static Vector3 mousePositionWorld => GetMousePositionWorld();
 
+    public static GameObject GetGameObjectUnderMouse([DefaultValue("Physics2D.DefaultRaycastLayers")] int layerMask = -5)
+    {
+        GameObject toReturn = null;
+        
+        // Cast a zero-distance ray at that exact point
+        RaycastHit2D hit = Physics2D.Raycast(mousePositionWorld, Vector2.zero,Mathf.Infinity,layerMask);
+        
+        if (hit.collider != null) toReturn = hit.collider.gameObject;
+
+            if (debug) Debug.Log("Hovering over 2D object: " + toReturn?.name);
+        return toReturn;
+    }
+
+    public static GameObject GetUIGameObjectUnderMouse()
+    {
+        GameObject toReturn = null;
+
+            List<RaycastResult> results = new List<RaycastResult>();
+            PointerEventData ped = new PointerEventData(null);
+                ped.position = Input.mousePosition;
+        Object.FindAnyObjectByType<GraphicRaycaster>().Raycast(ped, results);
+
+        if (results.Count > 0){ toReturn = results[0].gameObject; }
+            if (debug) Debug.Log("Hovering over UI object: " + toReturn?.name);
+        return toReturn;
+    }
+
     public static GameObject[] GetGameObjectsWithTriggerCollidersUnderMouse<T>(bool requireComponent = true)
-        where T : Component
+        where T : UnityEngine.Component
     {
             if (!IsValid(Input.mousePosition)) return null;
         Collider2D[] hits = Physics2D.OverlapPointAll(mousePositionWorld);

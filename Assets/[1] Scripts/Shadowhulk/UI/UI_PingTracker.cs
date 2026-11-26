@@ -59,8 +59,11 @@ namespace Shadowhulk
             Show();
         }
 
-        public void SetupForSelected(){ if (Player.localPlayer) Setup(Player.localPlayer.STAT_selected?.transform,Color.white,Player.localPlayer.STAT_selected.sprite); }
-        public void PinSelected(){ UI_PingTracker newPT = Instantiate(this); newPT.SetupForSelected(); }
+        public void PinSelected()
+        {
+                if (Player.localPlayer.STAT_selected == null) return;
+            New(Player.localPlayer.STAT_selected.transform,Color.white,Player.localPlayer.STAT_selected.sprite);
+        }
 
         public void Update()
         {

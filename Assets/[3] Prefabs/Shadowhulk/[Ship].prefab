@@ -78,7 +78,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1946328149
-  m_SortingLayer: 1
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 64949a90da9b5ff47ac7606ee8b46dad, type: 3}
@@ -220,7 +220,7 @@ GameObject:
   - component: {fileID: 8631411889042633102}
   - component: {fileID: 2629303260056367067}
   - component: {fileID: 4061406794497523980}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: '[Ship]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -357,6 +357,7 @@ MonoBehaviour:
   weapons:
   - {fileID: 4188244313360629590}
   currentNode: -1
+  invincible: 0
   hullPoints: 1
   armorPoints: 0
   shieldPoints: 0
@@ -832,6 +833,10 @@ PrefabInstance:
     - target: {fileID: 7204898106839992952, guid: ba7456cd9019bc245ab5ca72d6ef43f2, type: 3}
       propertyPath: m_Name
       value: '[DEBUG][Sensor] Aura'
+      objectReference: {fileID: 0}
+    - target: {fileID: 7204898106839992952, guid: ba7456cd9019bc245ab5ca72d6ef43f2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -54,6 +54,15 @@ MonoBehaviour:
   _parent: {fileID: 0}
   _invertedPathToNearestParent: 
   _directChildren: []
+  debug: 0
+  onSpawnedUnityEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  onDespawnedUnityEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  localOnlyChildren: []
+  localOnlyComponents: []
 --- !u!114 &3915981742752224368
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69,7 +78,12 @@ MonoBehaviour:
   debug: 0
   ownedObject: {fileID: 771006440970689793}
   currentNode: -1
+  objectives: []
   selected: {fileID: 0}
   equipmentInventory:
     list: []
     keyCollision: 0
+  isWinner: 0
+  isLoser: 0
+  mapPingSprite: {fileID: 21300000, guid: 2d6139b91364d324896ea3580b716c92, type: 3}
+  mapPingTracker: {fileID: 0}

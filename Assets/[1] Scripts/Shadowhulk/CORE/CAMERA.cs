@@ -52,17 +52,23 @@ namespace Shadowhulk
                 float distance = Vector2.Distance(targetCinemachineCamera.transform.position,targetPosition);
                 float speed = distance/duration;
 
-                while ((Vector2)targetCinemachineCamera.transform.position != targetPosition){ targetCinemachineCamera.ForceCameraPosition(Vector2.MoveTowards(targetCinemachineCamera.transform.position,targetPosition,speed),Quaternion.identity); }
+                while ((Vector2)targetCinemachineCamera.transform.position != targetPosition){ SetPosition(Vector2.MoveTowards(targetCinemachineCamera.transform.position,targetPosition,speed)); }
 
                 isBusy = false;
                 yield break;
             }
 
-        public static void PanUp(){ if (isBusy){ return; } targetCinemachineCamera.ForceCameraPosition((Vector2)targetCinemachineCamera.transform.position + Vector2.up*panSpeed,Quaternion.identity); }
-        public static void PanDown(){ if (isBusy){ return; } targetCinemachineCamera.ForceCameraPosition((Vector2)targetCinemachineCamera.transform.position + Vector2.down*panSpeed,Quaternion.identity); }
-        public static void PanLeft(){ if (isBusy){ return; } targetCinemachineCamera.ForceCameraPosition((Vector2)targetCinemachineCamera.transform.position + Vector2.left*panSpeed,Quaternion.identity); }
-        public static void PanRight(){ if (isBusy){ return; } targetCinemachineCamera.ForceCameraPosition((Vector2)targetCinemachineCamera.transform.position + Vector2.right*panSpeed,Quaternion.identity); }
+        public static void PanUp(){ if (isBusy){ return; } SetPosition((Vector2)targetCinemachineCamera.transform.position + Vector2.up*panSpeed); }
+        public static void PanDown(){ if (isBusy){ return; } SetPosition((Vector2)targetCinemachineCamera.transform.position + Vector2.down*panSpeed); }
+        public static void PanLeft(){ if (isBusy){ return; } SetPosition((Vector2)targetCinemachineCamera.transform.position + Vector2.left*panSpeed); }
+        public static void PanRight(){ if (isBusy){ return; } SetPosition((Vector2)targetCinemachineCamera.transform.position + Vector2.right*panSpeed); }
     
+        static void SetPosition(Vector2 targetPosition)
+        {
+            Vector3 finalPosition = new(targetPosition.x,targetPosition.y,targetCinemachineCamera.transform.position.z);
+            targetCinemachineCamera.ForceCameraPosition(finalPosition,targetCinemachineCamera.transform.rotation);
+        }
+
         static float GetPanSpeed(){ return defaultPanSpeed * Mathf.InverseLerp(zoom.STAT_zoomMin,zoom.STAT_zoomAtStart,zoom.STAT_zoom); }
         static CAMERA GetInstance(){ return FindAnyObjectByType<CAMERA>(); }
         static Vector2 GetPosition(){ if (instance == null){ return Vector2.zero; } return instance.transform.position; }

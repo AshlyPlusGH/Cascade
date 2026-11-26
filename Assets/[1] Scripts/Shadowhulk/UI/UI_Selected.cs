@@ -1,6 +1,7 @@
 using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 namespace Shadowhulk
 {
@@ -12,6 +13,10 @@ namespace Shadowhulk
         [Space(10)]
 
         [SerializeField,ReadOnly] private bool isSetup;
+
+        [SerializeField] private TextMeshProUGUI hpCounter;
+        [SerializeField] private TextMeshProUGUI apCounter;
+        [SerializeField] private TextMeshProUGUI spCounter;
 
         public static UI_Selected instance => FindAnyObjectByType<UI_Selected>();
         static CanvasGroup canvasGroup => instance.GetComponent<CanvasGroup>();
@@ -31,6 +36,9 @@ namespace Shadowhulk
         public static void UpdateUI()
         {
             image.sprite = selected?.sprite;
+            instance.hpCounter.text = selected?.STAT_hullPoints.ToString();
+            instance.apCounter.text = selected?.STAT_armorPoints.ToString();
+            instance.spCounter.text = selected?.STAT_shieldPoints.ToString();
         }
 
         static void OnSelection(){ Show(); }

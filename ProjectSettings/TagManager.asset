@@ -12,8 +12,8 @@ TagManager:
   - Water
   - UI
   - No Collisions
-  - 
-  - 
+  - Deselector
+  - Entities
   - 
   - 
   - 
@@ -53,11 +53,14 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: CASCADE_Ships
-    uniqueID: 2348639147
-    locked: 0
   - name: SHADOWHULK_Biomes
     uniqueID: 1352754291
+    locked: 0
+  - name: SHADOWHULK_Structures
+    uniqueID: 4003244193
+    locked: 0
+  - name: CASCADE_Ships
+    uniqueID: 2348639147
     locked: 0
   - name: Cursor
     uniqueID: 1713383055

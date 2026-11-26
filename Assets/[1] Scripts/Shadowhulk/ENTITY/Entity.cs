@@ -21,6 +21,7 @@ namespace Shadowhulk{
                 [Button] void DEBUG_GiveOwnershipToHost(){ ownedObject.SetPlayerIDHost(); }
                 [Button] void DEBUG_GiveOwnershipToSpecified(){ ownedObject.SetPlayerID(new PlayerID(DEBUG_PlayerIDToSet,true)); }
                 [Button] void DEBUG_GiveOwnershipToBot17(){ ownedObject.SetPlayerID(new PlayerID(17,true)); }
+                [Button] void DEBUG_CreatePingTracker(){ UI_PingTracker.New(transform,Color.white,null); }
 
             [Space(10)]
 
@@ -50,6 +51,7 @@ namespace Shadowhulk{
             public int STAT_currentNode => currentNode;
             //STAT_currentBiome => Map.GetBiomeTypeAtPosition(transform.position);
 
+            [SerializeField] protected bool invincible = false;
             [SerializeField] protected int hullPoints = 1;
             public int STAT_hullPoints => hullPoints;
             [SerializeField] protected int armorPoints;
@@ -152,7 +154,12 @@ namespace Shadowhulk{
 
                 /*2-NETWORK UPDATE FIRE*/ if (isSource) UpdateNetwork(expr); //Updates all other machines if this is the source of the call
             }
-            public virtual void Die(){ Log("DESTROYED!"); gameObject.SetActive(false); }
+            public virtual void Die()
+            { 
+                    if (invincible) return;
+                    Log("DESTROYED!"); 
+                gameObject.SetActive(false);
+            }
 
         #endregion
 

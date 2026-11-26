@@ -14,8 +14,11 @@ namespace Shadowhulk
 
         [SerializeField] private SpriteRenderer spriteRenderer;
 
-        private bool lookAtMouse;
-        private Entity trackedEntity = null;
+        [SerializeField, ReadOnly] private bool lookAtMouse;
+
+        [SerializeField, ReadOnly] private Entity trackedEntity = null;
+
+        [SerializeField, ReadOnly] private ENUM_TrackingMode mode = ENUM_TrackingMode.Entity;
 
         private static UI_Ghost instance => FindAnyObjectByType<UI_Ghost>();
 
@@ -39,8 +42,10 @@ namespace Shadowhulk
 
         void Update()
         {
+                if (mode == ENUM_TrackingMode.None) return;
+            if (mode == ENUM_TrackingMode.Mouse){ SetPosition(MOUSE_ClampedToNodeBorders.position); }
+            if (mode == ENUM_TrackingMode.Entity) if (trackedEntity != null){ SetPosition(trackedEntity.GetTargetPosition()); if (!lookAtMouse) SetRotation(trackedEntity.transform.rotation); }
             if (lookAtMouse) LookAtMouse();
-            else if (trackedEntity){ SetPosition(trackedEntity.GetTargetPosition()); SetRotation(trackedEntity.transform.rotation); }
         }
 
         void LookAtMouse(){ transform.rotation = Quaternion.Euler(0,0,MouseOperations.GetAngleToMouse(transform.position)); }
@@ -48,6 +53,8 @@ namespace Shadowhulk
         void OnSelection()
         {
             trackedEntity = Player.localPlayer.STAT_selected;
+            SetModeTrackEntity();
+            SetLookAtMouse(false);
             Show();
         }
         void OnDeselection()
@@ -63,18 +70,30 @@ namespace Shadowhulk
         {
             SetPosition(newPosition);
             SetSprite(newSprite);
-            instance.lookAtMouse = newLookAtMouse;
+            SetLookAtMouse(newLookAtMouse);
             Show();
         }
         public static void EndPlacement()
         {
             Hide();
-            instance.lookAtMouse = false;
+            SetLookAtMouse(false);
         }
 
         public static void SetPosition(Vector2 newPosition){ instance.transform.position = newPosition; }
         public static void SetRotation(Quaternion? newRotation){ instance.transform.rotation = newRotation.Value; }
         public static void SetSprite(Sprite newSprite){ instance.spriteRenderer.sprite = newSprite; }
         public static void SetColor(Color newColor){ instance.spriteRenderer.color = newColor; }
+        public static void SetLookAtMouse(bool arg){ instance.lookAtMouse = arg; }
+
+        public static void SetModeTrackNone(){ instance.mode = ENUM_TrackingMode.None; }
+        public static void SetModeTrackEntity(){ instance.mode = ENUM_TrackingMode.Entity; SetSprite(instance.trackedEntity?.sprite); }
+        public static void SetModeTrackMouse(){ instance.mode = ENUM_TrackingMode.Mouse; }
+
+        enum ENUM_TrackingMode
+        {
+            None,
+            Entity,
+            Mouse
+        }
     }
 }

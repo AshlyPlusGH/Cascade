@@ -46,6 +46,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 957057aa103df814c8b08bea3c89ce03, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Shadowhulk::Sensor
+  controllingEntity: {fileID: 0}
+  targetRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!114 &1826716303006378883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66,7 +68,7 @@ MonoBehaviour:
   m_Intensity: 0.5
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 2f068bd7e5ac63f5cf10e24f7109504300000000ab63fd8b8f262066093cace6
+  m_ApplyToSortingLayers: 2f068bd7e5ac63f5cf10e24f71095043000000007364a150a1a89ceeab63fd8b8f262066093cace6
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0

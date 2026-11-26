@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1869104958675816879}
   - component: {fileID: 579817354884952592}
   - component: {fileID: 7657492773184983957}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: '[Structure][Bouy]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -56,6 +56,16 @@ MonoBehaviour:
   _parent: {fileID: 0}
   _invertedPathToNearestParent: 
   _directChildren: []
+  debug: 0
+  onSpawnedUnityEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  onDespawnedUnityEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  localOnlyChildren:
+  - {fileID: 7533306663387650215}
+  localOnlyComponents: []
 --- !u!114 &579817354884952592
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69,8 +79,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   debug: 0
+  DEBUG_spawnAsHost: 0
+  DEBUG_spawnAsEnemy: 0
+  DEBUG_PlayerIDToSet: 0
   ownedObject: {fileID: 1869104958675816879}
-  var1: 0
+  spriteRenderer: {fileID: 7657492773184983957}
+  sensors: []
+  weapons: []
+  currentNode: -1
+  invincible: 0
+  hullPoints: 1
+  armorPoints: 0
+  shieldPoints: 0
+  targetPosition: {x: 0, y: 0}
+  movementQueue: []
 --- !u!212 &7657492773184983957
 SpriteRenderer:
   serializedVersion: 2
@@ -116,11 +138,11 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -291723103
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 7cc1cc906dfd73145aa24a0026e5701e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -128,7 +150,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
 --- !u!1001 &826233342383411935
 PrefabInstance:
@@ -178,6 +200,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3021504741104227074, guid: ba7456cd9019bc245ab5ca72d6ef43f2, type: 3}
+      propertyPath: m_Intensity
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3021504741104227074, guid: ba7456cd9019bc245ab5ca72d6ef43f2, type: 3}
+      propertyPath: m_PointLightOuterRadius
+      value: 7.5
+      objectReference: {fileID: 0}
     - target: {fileID: 7204898106839992952, guid: ba7456cd9019bc245ab5ca72d6ef43f2, type: 3}
       propertyPath: m_Name
       value: '[Sensor] Aura'
@@ -190,5 +220,10 @@ PrefabInstance:
 --- !u!4 &1758369844938140831 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1374058402087648832, guid: ba7456cd9019bc245ab5ca72d6ef43f2, type: 3}
+  m_PrefabInstance: {fileID: 826233342383411935}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7533306663387650215 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7204898106839992952, guid: ba7456cd9019bc245ab5ca72d6ef43f2, type: 3}
   m_PrefabInstance: {fileID: 826233342383411935}
   m_PrefabAsset: {fileID: 0}
