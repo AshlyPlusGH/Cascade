@@ -1,7 +1,6 @@
 using UnityEngine;
 using NaughtyAttributes;
 using PurrNet;
-using System.Collections.Generic;
 using System.Linq.Expressions;
 using System;
 using Cysharp.Threading.Tasks;
@@ -14,7 +13,7 @@ namespace Shadowhulk
     {
         [SerializeField] private bool debug;
             private void Log(string contents){ if (debug){ Debug.Log(contents + " at: " + name); }}
-        private static bool STATIC_debug = false;
+        private static bool STATIC_debug = true;
             private static void STATIC_Log(string contents){ if (STATIC_debug){ Debug.Log(contents + " at Game Manager "); }}
 
         [Space(10)] 
@@ -29,6 +28,11 @@ namespace Shadowhulk
 
         private static PlayerID? owner => ownedObject.owner;
 
+        static async void Awake()
+        {
+            StartGame();
+        }
+
         void Reset(){ FindReferences(); }
             public void FindReferences()
             {
@@ -36,6 +40,53 @@ namespace Shadowhulk
             }
 
         #region Functions
+
+            [Button]
+            /*NETWORKED*/ public static async void StartGame(bool isSource = true)
+            {
+                    STATIC_Log("Starting Game!");
+                /*1-NETWORK UPDATE STORE*/ Expression<Action> expr = () => StartGame(false);
+                /*2-NETWORK UPDATE FIRE*/ if (isSource) UpdateNetwork(expr);
+
+                //Generate Map
+                //Deploy Ships
+                //Assign Missions
+                Player.localPlayer.AssignObjective(
+                    new Objective(
+                        "Destroy All Enemy Ships", //Name
+                        new(){ENUM_ObjectiveTag.Primary} //Tags
+                    )
+                );
+
+                Objective scanAllStations = new Objective(
+                    "Scan All Stations", //Name
+                    new(){ENUM_ObjectiveTag.Primary} //Tags
+                );
+                Player.localPlayer.AssignObjective(scanAllStations);
+                    Player.localPlayer.AssignObjective(
+                        new Objective(
+                            "Scan Station 1", //Name
+                            new(){ENUM_ObjectiveTag.Secondary}, //Tags
+                            scanAllStations
+                        )
+                    );
+                    Player.localPlayer.AssignObjective(
+                        new Objective(
+                            "Scan Station 2", //Name
+                            new(){ENUM_ObjectiveTag.Secondary}, //Tags
+                            scanAllStations
+                        )
+                    );
+                    Player.localPlayer.AssignObjective(
+                        new Objective(
+                            "Scan Station 3", //Name
+                            new(){ENUM_ObjectiveTag.Secondary}, //Tags
+                            scanAllStations
+                        )
+                    );
+                //Enable Input
+                PLAYER_Input.Enable();
+            }
 
             [Button]
             public static void TryEndGame()

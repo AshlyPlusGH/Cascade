@@ -26,7 +26,7 @@ namespace Shadowhulk{
         void Awake(){ Setup(); }
             public static void Setup()
             {
-                SceneManager.activeSceneChanged += TriggerUnBindInputs;
+                SceneManager.sceneUnloaded += TriggerUnBindInputs;
                 instance.BindInputs();
             }
 
@@ -48,7 +48,7 @@ namespace Shadowhulk{
                 keybinds[ENUM_Inputs.RotateSensors].action.performed += _ => RotateSensors();
                 keybinds[ENUM_Inputs.Ping].action.performed += _ => Ping();
             }
-                public static void TriggerUnBindInputs(Scene current, Scene next) => instance.UnBindInputs();
+                public static void TriggerUnBindInputs(Scene last) => instance.UnBindInputs();
             void UnBindInputs()
             {
                 //Orders
@@ -147,6 +147,13 @@ namespace Shadowhulk{
             void CameraPanDown() => CAMERA.PanDown();
             void CameraPanLeft() => CAMERA.PanLeft();
             void CameraPanRight() => CAMERA.PanRight();
+
+        #endregion
+
+        #region Functions
+
+            public static void Enable(){ instance.enabled = true; }
+            public static void Disable(){ instance.enabled = false; }
 
         #endregion
     }

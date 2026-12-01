@@ -55,9 +55,17 @@ namespace Shadowhulk
         {
             FindReferences();
 
+                if (controllingEntity != null)
+                {
+                    controllingEntity.onSelected -= ShowWeaponArcs;
+                    controllingEntity.onDeselected -= HideWeaponArcs;
+                }
             controllingEntity = newControllingEntity;
 
             RegisterArcs();
+
+            controllingEntity.onSelected += ShowWeaponArcs;
+            controllingEntity.onDeselected += HideWeaponArcs;
         }
 
         public void Update()
@@ -66,6 +74,9 @@ namespace Shadowhulk
             HandleCooldown();
             TryFire();
         }
+
+        public void ShowWeaponArcs(){ foreach(WEAPON_FiringArc arc in arcs) arc.Show(); }
+        public void HideWeaponArcs(){ foreach(WEAPON_FiringArc arc in arcs) arc.Hide(); }
 
         void Fire(Entity target){ target?.Damage(damage); }
             void TryFire()

@@ -15,6 +15,8 @@ namespace Shadowhulk
         [SerializeField] private Collider2D area;
         public Collider2D STAT_area => area;
 
+        [SerializeField] private List<Renderer> visuals = new();
+
         [SerializeField, ReadOnly] private List<Entity> entitiesInArea = new();
         public List<Entity> STAT_entitiesInArea => entitiesInArea;
 
@@ -55,5 +57,8 @@ namespace Shadowhulk
 
         public void RegisterListener(Action listener){ onArcContentsChanged += listener; }
         public void UnregisterListener(Action listener){ onArcContentsChanged -= listener; }
+
+        public void Show(){ visuals.ForEach(visual => {visual.enabled = true;}); }
+        public void Hide(){ visuals.ForEach(visual => {visual.enabled = false;}); }
     }
 }

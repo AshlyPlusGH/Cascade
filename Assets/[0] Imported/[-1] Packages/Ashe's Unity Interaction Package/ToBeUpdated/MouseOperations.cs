@@ -27,12 +27,23 @@ public class MouseOperations
     {
         GameObject toReturn = null;
 
+        List<RaycastResult> totalResults = new List<RaycastResult>();
+
+        foreach (var raycaster in Object.FindObjectsByType<GraphicRaycaster>())
+        {
+                if (debug) Debug.Log("Checking Raycaster: " + raycaster?.name);
             List<RaycastResult> results = new List<RaycastResult>();
             PointerEventData ped = new PointerEventData(null);
                 ped.position = Input.mousePosition;
-        Object.FindAnyObjectByType<GraphicRaycaster>().Raycast(ped, results);
+            raycaster.Raycast(ped, results);
 
-        if (results.Count > 0){ toReturn = results[0].gameObject; }
+                if (debug) Debug.Log($"{raycaster?.name} has {results.Count} results!");
+            totalResults.AddRange(results);
+                if (debug) Debug.Log($"Total has {totalResults.Count} results!");
+        }
+
+                if (debug) Debug.Log("Results: " + totalResults.Count);
+        if (totalResults.Count > 0){ toReturn = totalResults[0].gameObject; }
             if (debug) Debug.Log("Hovering over UI object: " + toReturn?.name);
         return toReturn;
     }

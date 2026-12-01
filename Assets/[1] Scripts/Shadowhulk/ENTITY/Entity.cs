@@ -68,6 +68,8 @@ namespace Shadowhulk{
 
         #region Events
 
+            public event Action onSelected;
+            public event Action onDeselected;
             public event Action onDestroyed;
 
         #endregion
@@ -186,8 +188,8 @@ namespace Shadowhulk{
 
             public void Despawned(){ OnDestroy(); } //Trigger Cleanup
 
-            protected virtual void OnSelected(){}
-            protected virtual void OnDeselected(){}
+            protected virtual void OnSelected(){ onSelected?.Invoke(); }
+            protected virtual void OnDeselected(){ onDeselected?.Invoke(); }
 
         #endregion
 

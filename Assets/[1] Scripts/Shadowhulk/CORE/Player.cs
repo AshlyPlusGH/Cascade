@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq.Expressions;
 using NaughtyAttributes;
 using PurrNet;
@@ -30,8 +31,8 @@ namespace Shadowhulk{
             public Entity STAT_selected => selected;
             public Ship STAT_selectedShip => selected as Ship;
 
-        [SerializeField] private Objective[] objectives;
-            public Objective[] STAT_objectives => objectives;
+        [SerializeField] private List<Objective> objectives;
+            public List<Objective> STAT_objectives => objectives;
 
         [SerializeField] private GenericDictionary<ENUM_EquipmentType,int> equipmentInventory = new();
             public GenericDictionary<ENUM_EquipmentType,int> STAT_equipmentInventory => equipmentInventory;
@@ -77,8 +78,8 @@ namespace Shadowhulk{
                 UI_PingTracker.New(toTrack,Color.blue,mapPingSprite);
             } 
             public void UseEquipment(ENUM_EquipmentType type){ if (QueryHasEquipment(type)) equipmentInventory[type]--; }
-            public void Select(Entity newSelected){ selected = newSelected; onSelection?.Invoke(); }
-            public void Deselect(){ selected = null; onDeselection?.Invoke(); }
+            public void Select(Entity newSelected){ selected?.Deselected(); selected = newSelected; onSelection?.Invoke(); selected?.Selected(); }
+            public void Deselect(){ selected?.Deselected(); selected = null; onDeselection?.Invoke(); }
 
             //Orders
             public void OrderSelectedToMove(Vector3 targetPosition){ selected?.ClearMovementQueue(); selected?.ImmediateMove(targetPosition); }
@@ -100,7 +101,7 @@ namespace Shadowhulk{
                     Log("Has Won!");
                 /*1-NETWORK UPDATE STORE*/ Expression<Action> expr = () => Win(false);
 
-                isWinner = true; GameManager.TryEndGame();
+                isLoser = false; isWinner = true; GameManager.TryEndGame();
 
                 /*2-NETWORK UPDATE FIRE*/ if (isSource) UpdateNetwork(expr);
             }
@@ -109,7 +110,7 @@ namespace Shadowhulk{
                     Log("Has Lost!");
                 /*1-NETWORK UPDATE STORE*/ Expression<Action> expr = () => Lose(false);
 
-                isLoser = true; GameManager.TryEndGame();
+                isWinner = false; isLoser = true; GameManager.TryEndGame();
 
                 /*2-NETWORK UPDATE FIRE*/ if (isSource) UpdateNetwork(expr);
             }
@@ -133,6 +134,9 @@ namespace Shadowhulk{
 
         #region Getters and Setters
 
+            public void AssignObjective(Objective newObjective){ objectives.Add(newObjective); }
+
+            //STATICS
             public static Player GetLocalPlayer()
             {
                 Player[] players = FindObjectsByType<Player>();
