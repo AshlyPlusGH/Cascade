@@ -12,18 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28e93bf2b6064364aa5fd430134916ac, type: 3}
   m_Name: ServerLessStrict
   m_EditorClassIdentifier: 
+  _rulesVersion: 1
   _hostMigrationRules:
-    enabled: 0
     migrateAsHost: 1
-    identitiesAlwaysVisible: 1
-    scenesAlwaysPublic: 1
+    sharePlayerCookiesWithPeers: 0
   _defaultSpawnRules:
-    spawnAuth: 0
-    despawnAuth: 1
+    spawnAuth: 1
+    despawnAuth: -1
     defaultOwner: 0
     propagateOwnershipByDefault: 1
     despawnIfOwnerDisconnects: 1
     cleanupSpawnedObjects: 1
+    includeInstantiatedSceneObjects: 0
+    autoSpawnOnInstantiate: 1
+    autoSpawnOnInstantiateAsync: 1
   _defaultRpcRules:
     ignoreRequireServerAttribute: 0
     ignoreRequireOwnerAttribute: 0
@@ -31,9 +33,9 @@ MonoBehaviour:
   _defaultVisibilityRules:
     visibilityMode: 0
   _defaultOwnershipRules:
-    assignAuth: 0
-    transferAuth: 1
-    removeAuth: 1
+    assignAuth: 1
+    transferAuth: -1
+    removeAuth: -1
     overrideWhenPropagating: 1
   _defaultSceneRules:
     _cleanupScenesOnDisconnect: 0
@@ -46,3 +48,8 @@ MonoBehaviour:
     changeParentAuth: 1
   _defaultMiscRules:
     syncedTickUpdateInterval: 1
+    versionMismatchBehaviour: 0
+  _addressableRules:
+    syncLoadState: 1
+    waitForLoadBeforeObserver: 1
+    releaseWhenLastDespawned: 1

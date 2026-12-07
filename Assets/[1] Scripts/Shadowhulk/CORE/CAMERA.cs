@@ -15,18 +15,20 @@ namespace Shadowhulk
 
         //[SerializeField] private Transform INSTANCE_targetTransform;
         [SerializeField] private CinemachineCamera INSTANCE_targetCinemachineCamera;
+        [SerializeField] private CinemachinePositionComposer INSTANCE_targetCinemachinePositionComposer;
         [SerializeField] private CAMERA_Zoom INSTANCE_zoom;
 
         private static CAMERA instance => GetInstance();
             //private static Transform targetTransform => instance.INSTANCE_targetTransform;
             private static CinemachineCamera targetCinemachineCamera => instance.INSTANCE_targetCinemachineCamera;
+            private static CinemachinePositionComposer targetCinemachinePositionComposer => instance.INSTANCE_targetCinemachinePositionComposer;
             private static CAMERA_Zoom zoom => instance.INSTANCE_zoom;
             public static Vector2 position => GetPosition();
 
         [SerializeField, ReadOnly] private static bool isBusy = false;
 
         static float panSpeed => defaultPanSpeed;
-        static float defaultPanSpeed = 0.05f;
+        static readonly float defaultPanSpeed = 0.05f;
 
         void Reset(){ FindReferences(); }
         public void FindReferences()
@@ -40,19 +42,22 @@ namespace Shadowhulk
         public void Setup(){  }
 
         static Coroutine panToCoroutine;
-        public static void PanTo(Vector2 position, float duration)
+        public static void PanTo(Vector2 position, float duration = 1)
         {
                 if (isBusy) return;
             panToCoroutine = instance.StartCoroutine(COROUTINE_PanTo(position,duration));
         }
-            static IEnumerator COROUTINE_PanTo(Vector2 targetPosition, float duration)
+            private static IEnumerator COROUTINE_PanTo(Vector2 targetPosition, float duration)
             {
                 isBusy = true;
 
                 float distance = Vector2.Distance(targetCinemachineCamera.transform.position,targetPosition);
                 float speed = distance/duration;
 
-                while ((Vector2)targetCinemachineCamera.transform.position != targetPosition){ SetPosition(Vector2.MoveTowards(targetCinemachineCamera.transform.position,targetPosition,speed)); }
+                while ((Vector2)targetCinemachineCamera.transform.position != targetPosition)
+                {
+                    SetPosition(Vector2.MoveTowards(targetCinemachineCamera.transform.position,targetPosition,speed));
+                }
 
                 isBusy = false;
                 yield break;
@@ -72,5 +77,8 @@ namespace Shadowhulk
         static float GetPanSpeed(){ return defaultPanSpeed * Mathf.InverseLerp(zoom.STAT_zoomMin,zoom.STAT_zoomAtStart,zoom.STAT_zoom); }
         static CAMERA GetInstance(){ return FindAnyObjectByType<CAMERA>(); }
         static Vector2 GetPosition(){ if (instance == null){ return Vector2.zero; } return instance.transform.position; }
+
+        public static void EnableControls(){ isBusy = false; targetCinemachinePositionComposer.enabled = true; }
+        public static void DisableControls(){  isBusy = true; targetCinemachinePositionComposer.enabled = false;  }
     }
 }

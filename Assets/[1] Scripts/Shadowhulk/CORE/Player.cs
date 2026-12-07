@@ -63,6 +63,8 @@ namespace Shadowhulk{
         public void Setup()
         {
             FindReferences();
+
+                if (ownedObject.isLocallyControlled) gameObject.name = $"[Player] {Account.username}";
         }
 
         #region Functions
@@ -74,8 +76,9 @@ namespace Shadowhulk{
                 Destroy(mapPingTracker);
                 Destroy(mapPing);
                 //Place Ping
-                Transform toTrack = new GameObject("[Map Ping]").transform;
-                UI_PingTracker.New(toTrack,Color.blue,mapPingSprite);
+                mapPing = new GameObject("[Map Ping]");
+                Transform toTrack = mapPing.transform;
+                mapPingTracker = UI_PingTracker.New(toTrack,Color.blue,mapPingSprite);
             } 
             public void UseEquipment(ENUM_EquipmentType type){ if (QueryHasEquipment(type)) equipmentInventory[type]--; }
             public void Select(Entity newSelected){ selected?.Deselected(); selected = newSelected; onSelection?.Invoke(); selected?.Selected(); }

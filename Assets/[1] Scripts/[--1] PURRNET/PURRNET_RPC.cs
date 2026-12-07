@@ -46,6 +46,12 @@ public class PURRNET_RPC : NetworkBehaviour
         }
     }
 
+    [ServerRpc]
+    public static void RPC_CALLSERVER_TargetMethod(string targetScriptName, string targetMethodName, object[] args = null)
+    {
+        FindType(targetScriptName).GetMethod(targetMethodName)?.Invoke(null, args);
+    }
+    
     [ObserversRpc(requireServer:false)]
     public static void RPC_UPDATECLIENTS_TargetMethod(NetworkBehaviour networkID, string targetScriptName, string targetMethodName, PlayerID? source, bool updateSource = false)
     {

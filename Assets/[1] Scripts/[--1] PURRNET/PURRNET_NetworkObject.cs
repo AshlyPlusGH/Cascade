@@ -6,6 +6,7 @@ using PurrNet;
 using UnityEngine;
 using UnityEngine.Events;
 
+#pragma warning disable CS0067 // Event is never used
 public class PURRNET_NetworkObject : NetworkBehaviour
 {
     #region DEBUG
@@ -76,6 +77,9 @@ public class PURRNET_NetworkObject : NetworkBehaviour
     #endregion
 
     #region Getters and Setters
+    
+        [ObserversRpc(requireServer:false)]
+        public void SetName(string newName){ gameObject.name = newName; }
 
         public void SetPlayerIDHost()
         {
@@ -86,8 +90,6 @@ public class PURRNET_NetworkObject : NetworkBehaviour
             {
                     while (host == null) yield return null;
                 SetPlayerID(host);
-
-                yield break;
             }
 
         public void SetPlayerID(PlayerID? newPlayerID)
@@ -99,8 +101,6 @@ public class PURRNET_NetworkObject : NetworkBehaviour
             {
                 GiveOwnership(newPlayerID, false, true);
                     while (owner != newPlayerID) yield return null;
-
-                yield break;
             }
 
         PlayerID? GetHost()

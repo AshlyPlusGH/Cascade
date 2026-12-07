@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66869b09091574e4c972f42f5ae2268e, type: 3}
+  m_Name: '[NetworkPrefabs] Shadowhulk'
+  m_EditorClassIdentifier: PurrNet.Runtime::PurrNet.NetworkPrefabs
+  autoGenerate: 1
+  networkOnly: 1
+  poolByDefault: 0
+  folder: {fileID: 102900000, guid: cb3de9d408f3fe94ab829b84a1a2b1f1, type: 3}
+  searchAllIfNoFolder: 1
+  linkedNetworkPrefabs: []
+  prefabs:
+  - guid: 6723a956f811bf9459aab42a89bf84c8
+    prefab: {fileID: 7300911863913351353, guid: 6723a956f811bf9459aab42a89bf84c8, type: 3}
+    pooled: 0
+    warmupCount: 5
+  - guid: 9dd8cd04a33b2dc439d5ba3218790866
+    prefab: {fileID: 5136201576427057400, guid: 9dd8cd04a33b2dc439d5ba3218790866, type: 3}
+    pooled: 0
+    warmupCount: 5
+  - guid: d545b9f7771e8a24fa0ed4c7b598afcb
+    prefab: {fileID: 3531171086850732979, guid: d545b9f7771e8a24fa0ed4c7b598afcb, type: 3}
+    pooled: 0
+    warmupCount: 5

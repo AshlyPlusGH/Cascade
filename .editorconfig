@@ -1,0 +1,7 @@
+[*.cs]
+# CS0067: Event is never used
+dotnet_diagnostic.CS0067.severity = silent
+
+[*.cs]
+# CS0067: Event is never used
+dotnet_diagnostic.CS0067.severity = silent

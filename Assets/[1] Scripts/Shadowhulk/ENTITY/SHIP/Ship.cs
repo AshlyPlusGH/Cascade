@@ -1,4 +1,5 @@
 using NaughtyAttributes;
+using PurrNet;
 using UnityEngine;
 
 namespace Shadowhulk
@@ -8,7 +9,17 @@ namespace Shadowhulk
         [SerializeField,ReadOnly] private float DEBUG_speed;
 
         [SerializeField] private SHIP_Thruster[] thrusters;
-            public SHIP_Thruster[] STAT_thrusters => thrusters;
+        public SHIP_Thruster[] STAT_thrusters => thrusters;
+
+        private static GenericDictionary<ENUM_ShipClass, string> classPrefabLocations = new GenericDictionary<ENUM_ShipClass, string>()
+        {
+            {ENUM_ShipClass.Default, "Default"},
+        };
+        public enum ENUM_ShipClass
+        {
+            None,
+            Default,
+        }
 
         private float speed => GetSpeed();
 
@@ -26,6 +37,20 @@ namespace Shadowhulk
                 transform.position = Vector3.MoveTowards(transform.position,targetPosition,Time.deltaTime*speed);
             }
 
+            public static void SpawnShip(
+                PlayerID? newOwner = null,
+                ENUM_ShipClass shipClass = ENUM_ShipClass.Default,
+                Vector2? position = null,
+                Quaternion? rotation = null
+            )
+            {
+                    position ??= Vector2.zero;
+                    rotation ??= Quaternion.identity;
+                GameObject newShip = Instantiate(GetClassObject(shipClass), position.Value, rotation.Value);
+                newShip.GetComponent<PURRNET_NetworkObject>().SetPlayerID(newOwner);
+            }
+                public static void SpawnShip(PlayerID? newOwner = null, Vector2? position = null){ SpawnShip(newOwner,ENUM_ShipClass.Default,position); }
+
         #endregion
 
         #region Getters and Setters
@@ -39,7 +64,12 @@ namespace Shadowhulk
                 return toReturn;
             }
 
-        #endregion
+            public static GameObject GetClassObject(ENUM_ShipClass shipClass)
+            {
+                return Resources.Load<GameObject>($"Shadowhulk/Ships/{classPrefabLocations[shipClass]}");
+            }
+
+            #endregion
 
         #region Queries
 

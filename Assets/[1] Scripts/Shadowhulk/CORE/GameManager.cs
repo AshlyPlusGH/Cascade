@@ -24,14 +24,9 @@ namespace Shadowhulk
         static GameManager instance => FindAnyObjectByType<GameManager>();
             static PURRNET_NetworkObject ownedObject => instance.INSTANCE_ownedObject;
             static NetworkManager networkManager => ownedObject.networkManager;
-            static protected void UpdateNetwork(Expression<Action> expr){ ownedObject.UpdateNetwork(expr,instance.GetType().ToString()); }
+            protected static void UpdateNetwork(Expression<Action> expr){ ownedObject.UpdateNetwork(expr,instance.GetType().ToString()); }
 
         private static PlayerID? owner => ownedObject.owner;
-
-        static async void Awake()
-        {
-            StartGame();
-        }
 
         void Reset(){ FindReferences(); }
             public void FindReferences()
@@ -47,9 +42,14 @@ namespace Shadowhulk
                     STATIC_Log("Starting Game!");
                 /*1-NETWORK UPDATE STORE*/ Expression<Action> expr = () => StartGame(false);
                 /*2-NETWORK UPDATE FIRE*/ if (isSource) UpdateNetwork(expr);
+                
+                await new WaitUntil(() => (Player.localPlayer?.owner != null)); //Allow Local Player to Spawn
 
                 //Generate Map
                 //Deploy Ships
+                //  TEMP
+                CAMERA.PanTo(Player.localPlayer.transform.position);
+                Ship.SpawnShip(Player.localPlayer.owner,Player.localPlayer.transform.position);
                 //Assign Missions
                 Player.localPlayer.AssignObjective(
                     new Objective(

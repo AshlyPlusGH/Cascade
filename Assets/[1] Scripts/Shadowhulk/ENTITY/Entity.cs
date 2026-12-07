@@ -205,6 +205,8 @@ namespace Shadowhulk{
 
             public Vector2 GetTargetPosition(){ return targetPosition; }
 
+            public void SetOwner(PlayerID? playerID) => ownedObject.SetPlayerID(playerID);
+
             //STATICS
             public static Entity[] GetAllUnderMouse()
             {

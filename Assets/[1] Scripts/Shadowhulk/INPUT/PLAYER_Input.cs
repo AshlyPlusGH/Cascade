@@ -66,7 +66,7 @@ namespace Shadowhulk{
             {
                     if (isBusy) return;
                 //Selection/Deselection
-                    Entity[] friendlyEntitiesUnderMouse = Entity.GetAllFriendlyUnderMouse(player.owner);
+                Entity[] friendlyEntitiesUnderMouse = Entity.GetAllFriendlyUnderMouse(player.owner);
                     bool canSelect = (friendlyEntitiesUnderMouse != null) && (friendlyEntitiesUnderMouse?.Length > 0);
                     bool canDeselect = (MouseOperations.GetGameObjectUnderMouse(deselectionLayerMask)?.layer == LayerMask.NameToLayer("Deselector"))
                         && (MouseOperations.GetUIGameObjectUnderMouse() == null)
@@ -98,7 +98,7 @@ namespace Shadowhulk{
 
                         Log("Waiting For Mouse Press for Setting Sensor Rotation");
                     //Wait until Mouse Pressed
-                    while (!keybinds[ENUM_Inputs.GiveOrder].action.IsPressed()) yield return null;
+                    while (!keybinds[ENUM_Inputs.Interact].action.IsPressed()) yield return null;
 
                         Log("Rotating Sensor");
                     //Rotate Sensor
@@ -152,8 +152,8 @@ namespace Shadowhulk{
 
         #region Functions
 
-            public static void Enable(){ instance.enabled = true; }
-            public static void Disable(){ instance.enabled = false; }
+            public static void Enable(){ instance.enabled = true; CAMERA.EnableControls(); }
+            public static void Disable(){ instance.enabled = false; CAMERA.DisableControls(); }
 
         #endregion
     }
